@@ -5,10 +5,7 @@ import com.lucasCarvalho2508.apiNotificacao.controller.dto.in.AgendamentoRequest
 import com.lucasCarvalho2508.apiNotificacao.controller.dto.out.AgendamentoReponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -19,6 +16,12 @@ public class ApiController {
     @PostMapping
     public ResponseEntity<AgendamentoReponse> agendar(@RequestBody AgendamentoRequest agendamentoRequest){
         AgendamentoReponse response = agendamentoService.salvar(agendamentoRequest);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<AgendamentoReponse> buscar(@PathVariable Long id){
+        AgendamentoReponse response = agendamentoService.buscar(id);
         return ResponseEntity.ok(response);
     }
 }

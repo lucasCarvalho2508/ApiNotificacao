@@ -7,6 +7,7 @@ import com.lucasCarvalho2508.apiNotificacao.infraestructure.entity.Agendamento;
 import com.lucasCarvalho2508.apiNotificacao.infraestructure.repository.AgendamentoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Service
 @RequiredArgsConstructor
@@ -18,8 +19,12 @@ public class AgendamentoService {
     public AgendamentoReponse salvar(AgendamentoRequest agendamentoRequest){
 
         Agendamento agendamento = iAgendamentoMapper.toEntity(agendamentoRequest);
-        var ar = agendamentoRepository.save(agendamento);
-        return iAgendamentoMapper.toResponse(ar);
+        Agendamento entity = agendamentoRepository.save(agendamento);
+        return iAgendamentoMapper.toResponse(entity);
     }
 
+    public AgendamentoReponse buscar(@PathVariable Long id) {
+        Agendamento agendamento = agendamentoRepository.findById(id).orElse(null);
+        return iAgendamentoMapper.toResponse(agendamento);
+    }
 }
